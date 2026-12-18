@@ -1,0 +1,32 @@
+.modal {
+  width: min(var(--form-width), 100% - 2 * var(--gutter));
+  max-width: none;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+  color: var(--color-text);
+}
+
+.modal__title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.modal__text {
+  margin-top: 8px;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+@media (max-width: 767px) {
+  .modal__actions {
+    flex-direction: column;
+  }
+}

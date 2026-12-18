@@ -1,0 +1,21 @@
+.toast {
+  max-width: 460px;
+  margin: 24px auto auto;
+  border-left: 4px solid var(--color-error);
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.toast::backdrop {
+  background-color: rgb(17 24 39 / 25%);
+}
+
+.toast[role='alert'] {
+  margin: 0 0 20px;
+}
+
+.toast__message {
+  padding: 12px 16px;
+  color: var(--color-error);
+}

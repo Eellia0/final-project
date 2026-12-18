@@ -1,0 +1,59 @@
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 1px solid var(--color-button);
+  border-radius: 4px;
+  background-color: var(--color-button);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--color-hover);
+  background-color: var(--color-hover);
+  text-decoration: none;
+}
+
+.button_outline {
+  background-color: #fff;
+  color: var(--color-hover);
+}
+
+.button_outline:hover {
+  background-color: #eff6ff;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 767px) {
+  .button {
+    width: 100%;
+  }
+}
+
+/* Ниже закомментированы стили кнопок «Удалить» и «Очистить список». */
+/*
+.button_delete {
+  width: auto;
+  padding: 6px 8px;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+.button_delete:hover {
+  border-color: var(--color-error);
+  background-color: #fff;
+}
+*/

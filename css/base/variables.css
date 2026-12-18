@@ -1,0 +1,30 @@
+:root {
+  --color-page: #f9fafb;
+  --color-text: #111827;
+  --color-muted: #626b79;
+  --color-border: #e5e7eb;
+  --color-primary: #3b82f6;
+  --color-button: #2c71e6;
+  --color-hover: #1d5ed8;
+  --color-success: #087c5a;
+  --color-error: #c43434;
+  --shadow: 0 2px 6px rgb(0 0 0 / 10%);
+  --content-width: 1140px;
+  --form-width: 752px;
+  --gutter: 32px;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --color-page: #fff;
+    --content-width: 704px;
+    --form-width: 704px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --content-width: 480px;
+    --gutter: clamp(16px, calc(50vw - 164px), 43px);
+  }
+}

@@ -1,18 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ваши квизы</title>
-    <link
-      rel="stylesheet"
-      href="./css/pages/quizzes.css" />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/base/variables.css" />
+    <link rel="stylesheet" href="./css/base/base.css" />
+    <link rel="stylesheet" href="./css/components/header.css" />
+    <link rel="stylesheet" href="./css/components/button.css" />
+    <link rel="stylesheet" href="./css/components/card.css" />
+    <link rel="stylesheet" href="./css/pages/quizzes.css" />
+    <script type="module" src="./js/pages/quizzes.js"></script>
   </head>
   <body>
-    <script
-      type="module"
-      src="./js/pages/quizzes.js"></script>
+    <header class="header container">
+      <a href="./index.html">
+        <img class="header__logo" src="./assets/logo.svg" alt="Генератор квизов" />
+      </a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Меню"
+        aria-controls="navigation"
+        aria-expanded="false"
+      ></button>
+      <nav class="header__nav" id="navigation" aria-label="Основная навигация">
+        <a class="button" href="./index.html">Добавить квиз</a>
+      </nav>
+    </header>
+
+    <main class="main container catalog">
+      <section class="catalog__content" aria-labelledby="list-title" hidden>
+        <h1 class="title" id="list-title">Ваши квизы</h1>
+        <ul class="catalog__list"></ul>
+        <!-- Ниже закомментирована кнопка очистки всего списка квизов. -->
+        <!--
+        <button class="button button_delete catalog__clear" type="button">Очистить список</button>
+        -->
+      </section>
+
+      <section class="catalog__empty" hidden>
+        <div class="catalog__message">
+          <h1 class="title">У вас нет сохранённых квизов</h1>
+          <p class="description">Но вы можете добавить!</p>
+        </div>
+        <a class="button" href="./index.html">Добавить квиз</a>
+      </section>
+    </main>
+    <footer class="footer">Учебный проект 2025</footer>
+
+    <template id="card-template">
+      <li class="card">
+        <h2 class="card__title"></h2>
+        <p class="card__description"></p>
+        <div class="card__bottom">
+          <span class="card__count"></span>
+          <!-- Ниже закомментирована кнопка удаления этого квиза. -->
+          <!--
+          <button class="button button_delete card__delete" type="button">Удалить</button>
+          -->
+          <a class="card__link">Пройти</a>
+        </div>
+      </li>
+    </template>
   </body>
 </html>

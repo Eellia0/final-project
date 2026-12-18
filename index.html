@@ -1,18 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Генератор квизов</title>
-    <link
-      rel="stylesheet"
-      href="./css/pages/index.css" />
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/base/variables.css" />
+    <link rel="stylesheet" href="./css/base/base.css" />
+    <link rel="stylesheet" href="./css/components/header.css" />
+    <link rel="stylesheet" href="./css/components/button.css" />
+    <link rel="stylesheet" href="./css/components/modal.css" />
+    <link rel="stylesheet" href="./css/components/toast.css" />
+    <link rel="stylesheet" href="./css/pages/index.css" />
+    <script type="module" src="./js/pages/main.js"></script>
   </head>
   <body>
-    <script
-      type="module"
-      src="./js/pages/main.js"></script>
+    <header class="header container">
+      <a href="./index.html">
+        <img class="header__logo" src="./assets/logo.svg" alt="Генератор квизов" />
+      </a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Меню"
+        aria-controls="navigation"
+        aria-expanded="false"
+      ></button>
+      <nav class="header__nav" id="navigation" aria-label="Основная навигация">
+        <a class="button button_outline" href="./quizzes.html">Посмотреть сохранённые квизы</a>
+      </nav>
+    </header>
+
+    <main class="main main_narrow container generator">
+      <form class="generator__form">
+        <div class="generator__content">
+          <h1 class="title">Генератор квизов</h1>
+          <p class="description">Вставьте JSON...</p>
+          <label class="generator__label" for="quiz-data">Ваш JSON</label>
+          <textarea
+            class="generator__input"
+            id="quiz-data"
+            name="data"
+            aria-required="true"
+            placeholder='{
+  "title": "Название теста",
+  "questions": []
+}'
+            spellcheck="false"
+            autocapitalize="off"
+          ></textarea>
+        </div>
+        <button class="button" type="submit">Сгенерировать</button>
+      </form>
+    </main>
+
+    <dialog
+      class="modal toast"
+      role="alertdialog"
+      aria-labelledby="error-title"
+      aria-describedby="error-message"
+    >
+      <h2 class="modal__title" id="error-title"></h2>
+      <p class="modal__text" id="error-message"></p>
+      <form method="dialog" class="modal__actions">
+        <button type="submit" class="button">Вернуться к полю</button>
+      </form>
+    </dialog>
   </body>
 </html>

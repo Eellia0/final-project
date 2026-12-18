@@ -1,0 +1,107 @@
+@font-face {
+  font-family: Inter;
+  src: url('../../assets/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--color-page);
+  color: var(--color-text);
+  font-family: Inter, Arial, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--color-hover);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-hover);
+  outline-offset: 3px;
+}
+
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--content-width);
+  margin-inline: auto;
+}
+
+.main {
+  flex: 1;
+  padding-block: 64px;
+}
+
+.main_narrow {
+  max-width: min(var(--form-width), var(--content-width));
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.description {
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+.footer {
+  padding-bottom: 64px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+@media (max-width: 1279px) {
+  .main {
+    padding-block: 48px;
+  }
+
+  .footer {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .main {
+    padding-block: 24px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
