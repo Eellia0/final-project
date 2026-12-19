@@ -1,0 +1,120 @@
+.question__text {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.question__text:focus {
+  outline: none;
+}
+
+.question__hint,
+.option__message {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.question__options {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.option__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 48px;
+  padding: 11px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.option__label:has(:checked),
+.option__label:hover {
+  border-color: var(--color-primary);
+}
+
+.option__input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  appearance: none;
+  border: 1px solid var(--color-primary);
+  border-radius: 4px;
+  cursor: inherit;
+}
+
+.option__input:checked {
+  background: var(--color-primary) url('../../assets/check.svg') center no-repeat;
+}
+
+.option__input[type='checkbox'] {
+  border-radius: 50%;
+}
+
+.option__input[type='checkbox']:checked {
+  background-image: none;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.option__label:has(:disabled) {
+  border-color: currentColor;
+  cursor: default;
+}
+
+.option__input:disabled {
+  border-color: currentColor;
+  color: inherit;
+  opacity: 1;
+}
+
+.option_correct {
+  color: var(--color-success);
+}
+
+.option_wrong {
+  color: var(--color-error);
+}
+
+.option_correct .option__input:checked,
+.option_wrong .option__input:checked {
+  background: currentColor url('../../assets/check.svg') center no-repeat;
+  box-shadow: none;
+}
+
+.option_wrong .option__input:checked {
+  background-image: url('../../assets/cross.svg');
+}
+
+.option_muted {
+  color: var(--color-muted);
+}
+
+.option_muted .option__label {
+  border-color: var(--color-border);
+}
+
+.option_muted .option__input {
+  border-color: var(--color-border);
+  background-color: var(--color-border);
+}
+
+.option__message {
+  margin-inline: 16px;
+}
+
+@media (max-width: 767px) {
+  .question__text {
+    font-size: 18px;
+    line-height: 1.33;
+  }
+
+  .question__options {
+    margin-top: 16px;
+  }
+}

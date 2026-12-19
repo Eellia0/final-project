@@ -1,18 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0" />
-    <title>Прохождение теста</title>
-    <link
-      rel="stylesheet"
-      href="./css/pages/quiz.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Прохождение квиза</title>
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./css/base/variables.css" />
+    <link rel="stylesheet" href="./css/base/base.css" />
+    <link rel="stylesheet" href="./css/components/header.css" />
+    <link rel="stylesheet" href="./css/components/button.css" />
+    <link rel="stylesheet" href="./css/components/question.css" />
+    <link rel="stylesheet" href="./css/components/modal.css" />
+    <link rel="stylesheet" href="./css/components/toast.css" />
+    <link rel="stylesheet" href="./css/pages/quiz.css" />
+    <script type="module" src="./js/pages/quiz.js"></script>
   </head>
   <body>
-    <script
-      type="module"
-      src="./js/pages/quiz.js"></script>
+    <header class="header container">
+      <a href="./index.html">
+        <img class="header__logo" src="./assets/logo.svg" alt="Генератор квизов" />
+      </a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="Меню"
+        aria-controls="navigation"
+        aria-expanded="false"
+      ></button>
+      <nav class="header__nav" id="navigation" aria-label="Основная навигация">
+        <a class="button button_outline" href="./quizzes.html">Посмотреть сохранённые квизы</a>
+      </nav>
+    </header>
+
+    <main class="main main_narrow container">
+      <section class="quiz" aria-labelledby="quiz-title" hidden>
+        <h1 class="title" id="quiz-title"></h1>
+        <p class="description"></p>
+
+        <div class="quiz__progress">
+          <label class="quiz__number" for="progress" id="question-number"></label>
+          <progress class="quiz__bar" id="progress" aria-labelledby="question-number"></progress>
+        </div>
+
+        <form class="quiz__form">
+          <div class="toast" role="alert" tabindex="-1" hidden>
+            <p class="toast__message">Выберите хотя бы один вариант ответа.</p>
+          </div>
+          <div class="quiz__question"></div>
+          <p class="quiz__feedback" role="status"></p>
+          <button type="submit" class="button">Ответить</button>
+        </form>
+      </section>
+
+      <section class="notice" hidden>
+        <h1 class="title">Квиз не найден</h1>
+        <p class="description">Откройте квиз из списка в том браузере, где вы его сохранили.</p>
+        <a class="button" href="./quizzes.html">К списку квизов</a>
+      </section>
+    </main>
+    <footer class="footer">Учебный проект 2025</footer>
+
+    <dialog class="modal result" aria-labelledby="result-title" aria-describedby="score summary">
+      <div class="result__content">
+        <h2 class="modal__title" id="result-title">Тест завершён!</h2>
+        <p class="modal__text" id="score"></p>
+        <p class="result__summary" id="summary"></p>
+      </div>
+      <div class="modal__actions">
+        <a class="button" href="./quizzes.html" autofocus>К списку квизов</a>
+        <button class="button button_outline" type="button">Пройти снова</button>
+      </div>
+    </dialog>
+
+    <template id="single-question-template">
+      <section class="question" data-type="single">
+        <h2 class="question__text" id="question-title" tabindex="-1"></h2>
+        <p class="question__hint" id="hint">Выберите один вариант ответа</p>
+        <div
+          class="question__options"
+          role="radiogroup"
+          aria-labelledby="question-title"
+          aria-describedby="hint"
+        ></div>
+      </section>
+    </template>
+
+    <template id="multiple-question-template">
+      <section class="question" data-type="multiple">
+        <h2 class="question__text" id="question-title" tabindex="-1"></h2>
+        <p class="question__hint" id="hint">Выберите один или несколько вариантов ответа</p>
+        <div
+          class="question__options"
+          role="group"
+          aria-labelledby="question-title"
+          aria-describedby="hint"
+        ></div>
+      </section>
+    </template>
+
+    <template id="option-template">
+      <div class="option">
+        <label class="option__label">
+          <input class="option__input" type="radio" name="question" />
+          <span class="option__text"></span>
+        </label>
+        <p class="option__message" hidden></p>
+      </div>
+    </template>
+
+    <template id="checkbox-option-template">
+      <div class="option">
+        <label class="option__label">
+          <input class="option__input" type="checkbox" name="question" />
+          <span class="option__text"></span>
+        </label>
+        <p class="option__message" hidden></p>
+      </div>
+    </template>
   </body>
 </html>

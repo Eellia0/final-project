@@ -1,0 +1,100 @@
+.quiz__progress {
+  margin-block: 24px;
+  color: var(--color-muted);
+}
+
+.quiz__bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 4px;
+  overflow: hidden;
+  border: none;
+  border-radius: 4px;
+  appearance: none;
+  background-color: var(--color-border);
+  accent-color: var(--color-primary);
+}
+
+.quiz__bar::-webkit-progress-bar {
+  background-color: var(--color-border);
+}
+
+.quiz__bar::-webkit-progress-value {
+  background-color: var(--color-primary);
+  transition: width 0.3s;
+}
+
+.quiz__bar::-moz-progress-bar {
+  background-color: var(--color-primary);
+}
+
+.quiz__feedback {
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.quiz__feedback:not(:empty),
+.quiz__form .button,
+.notice .button {
+  margin-top: 24px;
+}
+
+.result__summary {
+  margin-top: 8px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.result .header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .result[open] {
+    max-height: calc(100dvh - 144px);
+  }
+}
+
+.result::backdrop {
+  background-color: transparent;
+}
+
+body:has(.result[open]) .quiz {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .quiz__progress {
+    margin-block: 16px;
+  }
+
+  .quiz__form .button {
+    margin-top: 16px;
+  }
+
+  .result[open] {
+    display: flex;
+    flex-direction: column;
+    inset: 64px 0 0;
+    width: min(var(--content-width), 100% - 2 * var(--gutter));
+    height: calc(100dvh - 64px);
+    max-height: none;
+    margin: 0 auto;
+    padding: 24px 0;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .result__content {
+    margin-block: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__bar::-webkit-progress-value {
+    transition: none;
+  }
+}

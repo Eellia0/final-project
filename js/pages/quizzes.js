@@ -1,7 +1,7 @@
 import '../components/header.js';
 import { getAllQuizzes } from '../utils/storage.js';
 
-// Ниже закомментирован импорт функций удаления из storage.js. Удаление не входило в ТЗ.
+// Импорт ниже закоментировал, потому что кнопки удаления тоже отключены.
 /*
 import { deleteQuiz, clearAllQuizzes } from '../utils/storage.js';
 */
@@ -37,7 +37,7 @@ function createCard(quiz) {
   link.href = `./quiz.html?id=${quiz.id}&question=1`;
   link.setAttribute('aria-label', `Пройти квиз «${quiz.title}»`);
 
-  // Ниже закомментирован обработчик кнопки «Удалить» на карточке квиза.
+  // В обработчике ниже заново вывожу список, потому что после удаления он может оказаться пустым.
   /*
   const deleteButton = card.querySelector('.card__delete');
   deleteButton.setAttribute('aria-label', `Удалить квиз «${quiz.title}»`);
@@ -77,7 +77,7 @@ async function showQuizzes() {
   empty.hidden = quizzes.length > 0;
 }
 
-// Ниже закомментирован обработчик кнопки «Очистить список».
+// В обработчике «Очистить список» ниже спрашиваю подтверждение, потому что удалятся все квизы.
 /*
 const clearButton = content.querySelector('.catalog__clear');
 clearButton.addEventListener('click', async () => {

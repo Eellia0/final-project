@@ -17,8 +17,8 @@ export async function getAllQuizzes() {
   return quizzes.sort((a, b) => b.createdAt - a.createdAt);
 }
 
-// Я реализовал удаление квизов, но в ТЗ его нет, поэтому оставил этот код в комментариях.
-// Ниже закомментирована функция удаления одного квиза по id.
+// Я сделал удаление квизов, но закомментировал обе функции ниже, потому что в ТЗ этого нет.
+// Первая удаляет один квиз по id.
 /*
 export async function deleteQuiz(id) {
   const db = await openQuizDb();
@@ -26,7 +26,7 @@ export async function deleteQuiz(id) {
 }
 */
 
-// Ниже закомментирована функция удаления всех квизов из IndexedDB.
+// Вторая очищает  весь список квизов в IndexedDB.
 /*
 export async function clearAllQuizzes() {
   const db = await openQuizDb();

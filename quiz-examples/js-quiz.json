@@ -1,0 +1,99 @@
+{
+  "title": "JavaScript и DOM",
+  "description": "Поиск элементов на странице, работа с разметкой и отправка формы.",
+  "questions": [
+    {
+      "id": 1,
+      "text": "Как получить первый элемент с классом card?",
+      "type": "single",
+      "options": [
+        {
+          "id": 1,
+          "text": "document.querySelector('.card')",
+          "correct": true,
+          "message": "Точка перед именем класса нужна в CSS-селекторе."
+        },
+        {
+          "id": 2,
+          "text": "document.querySelector('card')",
+          "correct": false,
+          "message": "Так браузер будет искать тег <card>."
+        },
+        {
+          "id": 3,
+          "text": "document.querySelector('#card')",
+          "correct": false,
+          "message": "Решётка обозначает идентификатор элемента."
+        },
+        {
+          "id": 4,
+          "text": "document.querySelectorAll('.card')",
+          "correct": false,
+          "message": "Этот метод возвращает коллекцию всех подходящих элементов."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Какие методы добавляют новый элемент внутрь контейнера?",
+      "type": "multiple",
+      "options": [
+        {
+          "id": 1,
+          "text": "container.append(item)",
+          "correct": true,
+          "message": "append добавляет элемент в конец контейнера."
+        },
+        {
+          "id": 2,
+          "text": "container.before(item)",
+          "correct": false,
+          "message": "before вставляет элемент перед самим контейнером."
+        },
+        {
+          "id": 3,
+          "text": "container.prepend(item)",
+          "correct": true,
+          "message": "prepend добавляет элемент в начало контейнера."
+        },
+        {
+          "id": 4,
+          "text": "container.replaceWith(item)",
+          "correct": false,
+          "message": "replaceWith заменяет сам контейнер."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Как отменить стандартную отправку формы в обработчике submit?",
+      "type": "single",
+      "options": [
+        {
+          "id": 1,
+          "text": "evt.stopPropagation()",
+          "correct": false,
+          "message": "Этот метод останавливает распространение события."
+        },
+        {
+          "id": 2,
+          "text": "evt.preventDefault()",
+          "correct": true,
+          "message": "Форма останется на странице, а её данные можно проверить в обработчике."
+        },
+        {
+          "id": 3,
+          "text": "form.reset()",
+          "correct": false,
+          "message": "Метод reset возвращает полям начальные значения."
+        },
+        {
+          "id": 4,
+          "text": "form.checkValidity()",
+          "correct": false,
+          "message": "Метод проверяет поля и возвращает результат проверки."
+        }
+      ]
+    }
+  ]
+}
